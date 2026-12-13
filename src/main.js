@@ -127,7 +127,7 @@ async function loadRole() {
 
   return true;
 }
-}
+
 
 async function loadData() {
   const [permits, orders, customers, receipts, signatures] =
