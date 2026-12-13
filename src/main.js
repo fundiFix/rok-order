@@ -605,7 +605,19 @@ async function render() {
 }
 
 function bindForms() {
-  const customerForm = document.querySelector('#customerForm');
+  const customerForm = document.querySelector('#customerForm');const permitSearch = document.querySelector('#permitSearch');
+
+if (permitSearch) {
+  permitSearch.oninput = () => {
+    const query = permitSearch.value.toLowerCase().trim();
+
+    document.querySelectorAll('#permitsTable tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(query)
+        ? ''
+        : 'none';
+    });
+  };
+}
 
   if (customerForm) customerForm.onsubmit = async event => {
     event.preventDefault();
