@@ -100,7 +100,6 @@ function login() {
     if (ok) await render();
   };
 }
-
 async function loadRole() {
   const { data, error } = await supabase
     .from('profiles')
@@ -108,19 +107,26 @@ async function loadRole() {
     .eq('id', state.user.id)
     .single();
 
-  if (error || !data || !['BOSS', 'ASSISTANT'].includes(data.role)) {
-    await supabase.auth.signOut();
-    state.user = null;
-    state.role = null;
-    login();
-    notice('Akaunti haina wasifu au ruhusa sahihi.', true);
+  if (error) {
+    notice(`Kosa la kusoma wasifu: ${error.message} (Code: ${error.code})`, true);
+    return false;
+  }
+
+  if (!data) {
+    notice('Wasifu haujapatikana.', true);
     return false;
   }
 
   state.role = data.role;
   state.profileName = data.full_name || '';
 
+  if (!['BOSS', 'ASSISTANT'].includes(state.role)) {
+    notice(`Role si sahihi: ${state.role}`, true);
+    return false;
+  }
+
   return true;
+}
 }
 
 async function loadData() {
