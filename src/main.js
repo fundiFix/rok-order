@@ -288,8 +288,9 @@ function permitsPage() {
             `<tr><td colspan="6" class="muted">Hakuna vibali bado.</td></tr>`}
           </tbody>
         </table>
-      </div>
-    </div>`;
+            </div>
+    </div>
+    <div id="signatureModal"></div>`;
 }
 
 
