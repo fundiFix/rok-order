@@ -244,6 +244,7 @@ function tablePage(title, rows, columns) {
   </table></div>`;
 }
 
+
 function permitsPage() {
   const form = isBoss() ? `<form id="permitForm" class="card form-grid">
     <h2 class="full">Sajili kibali</h2>
@@ -260,14 +261,37 @@ function permitsPage() {
     customer_display: state.customers.find(c => c.id === permit.customer_id)?.name || '—'
   }));
 
-  return `<h1>Vibali</h1>${form}${tablePage('Orodha ya vibali', rows, [
-    ['permit_number', 'Namba'],
-    ['customer_display', 'Mteja'],
-    ['item_name', 'Mzigo'],
-    ['quantity', 'Kiasi (tani)'],
-    ['status', 'Hali', statusLabel]
-  ])}`;
+  return `<h1>Vibali</h1>
+    ${form}
+    <div class="card">
+      <h2>Orodha ya vibali</h2>
+      <label>Tafuta kibali kwa namba au jina la mteja
+        <input id="permitSearch" type="search"
+          placeholder="Andika namba ya kibali au jina la mteja...">
+      </label>
+      <div class="table-wrap">
+        <table id="permitsTable">
+          <thead><tr>
+            <th>Namba</th><th>Mteja</th><th>Mzigo</th>
+            <th>Kiasi (tani)</th><th>Hali</th><th>Kitendo</th>
+          </tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(permit => `<tr>
+              <td>${esc(permit.permit_number)}</td>
+              <td>${esc(permit.customer_display)}</td>
+              <td>${esc(permit.item_name)}</td>
+              <td>${esc(permit.quantity)}</td>
+              <td>${esc(statusLabel(permit.status))}</td>
+              <td><button class="primary sign-permit"
+                data-id="${esc(permit.id)}">Saini / Fungua</button></td>
+            </tr>`).join('') :
+            `<tr><td colspan="6" class="muted">Hakuna vibali bado.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
 }
+
 
 function ordersPage() {
   const form = isBoss() ? `<form id="orderForm" class="card form-grid">
