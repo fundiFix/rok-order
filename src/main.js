@@ -169,6 +169,7 @@ const nav = [
   ['customers', 'Wateja', '♙'],
   ['stock', 'Stock', '▣'],
   ['signatures', 'Sahihi za wateja', '✍'],
+  ['shipping', 'Usafirishaji', '🚚'],
   ['reports', 'Ripoti', '▥']
 ];
 
